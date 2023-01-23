@@ -1,6 +1,16 @@
 # Hardware
+My own hardware is the following:
+
+* Raspberry PI : 3B headless
+* Korg nanoKontrol 2 connected to raspi via USB (USB MIDI)
+* (optional) soundcard connected to audio IN and OUT: mine is an Alesis IO2
+Of course, any model of Raspberry greater or equal to 3B should work. Similarly, any USB soundcard will work. No USB soundcard will work either, as raspberry pi also has built-in audio outputs, via Headphones and HDMI.
+Actually, the only must-have piece of hardware for this project is the Korg nanoKontrol 2. 
 
 # Setup
+## Install OS
+irst, you need to setup a "headless" Raspi. You can refer to [raspberry pi official website](https://www.raspberrypi.org/) for this.   
+
 ## Install syntwo
 Do the following steps in order to install syntwo
 
@@ -30,3 +40,77 @@ If you get an error because you don't have sufficient priviledges to do make ins
 
 
 Note that `cmake .. -Denable-alsa=1` allows to install alsa driver for Fluidsynth. However, you should make sure you have the alsa development libraries installed first (`libasound2-dev`), otherwise alsa driver may not be installed.
+
+2. Create a songs directory as well as soudfonts and save under /home/pi  
+
+		mkdir songs
+		mkdir soundfonts
+		mkdir save
+
+
+3. Copy the files to your /home/pi folder (sorry, I was too lazy to create a syntwo directory)
+* syntwo.sh
+* syntwo.a
+
+Basically syntwo.sh checks whether you have a Korg nanoKontrol 2 attached to your raspi. If yes, then syntwo.a is launched.
+
+
+4. Define crontab to automatically run synthiboocli.sh at each boot  
+
+		crontab -e
+
+then add the following line at the end of the crontab table:  
+
+	@reboot sh /home/pi/syntwo.sh  
+
+remember to save (ctrl-O) and exit (ctrl-X).  
+
+5. Just to make sure you did not mess with crontab, check what you have done  
+
+		crontab -l
+
+your line should be there.  
+Once this is done, you can reboot your headless PI, everything should work fine...
+  
+	sudo reboot now
+   
+    
+In case you want to have a system running both syntwo and synthiboocli altogether, you can use the `synthiboocli.sh` batch in the [synthi git](https://github.com/denybear/synthi).
+
+
+## Changing syntwo.sh parameters to match your soundcard
+Have a look at the following (which is part of syntwo):
+basically it searches whether you have a midi device called nanokontrol, a device call launchpad, a sound card called io2 and a soundcard called headphones (always present in raspi 3!). If the device is not there, then the corresponding variable is empty.    
+We use this to determine which soundcard should be used with syntwo.    
+We also use this to check that Korg nanoKontrol 2 is actually plugged before launching syntwo.a    
+
+
+	nanokontrol=$( amidi -l | grep nanoKONTROL2 | awk -F ' ' '{print $2}')
+	launchpad=$( amidi -l | grep Launchpad | awk -F ' ' '{print $2}')
+	headphones=$( aplay -L | grep plughw:CARD=Headphones | awk -F ',' '{print $1}')
+	io2=$( aplay -L | grep plughw:CARD=io2 | awk -F ',' '{print $1}')
+	
+	echo "nanokontrol : $nanokontrol"
+	echo "launchpad: $launchpad"
+	echo "headphones: $headphones"
+	echo "io2: $io2"
+	
+	if [ -z "$io2" ];
+	then
+		soundcard=$headphones
+		device="hw:Headphones"
+	else
+		soundcard=$io2
+		device="hw:io2"
+	fi
+
+	if [ -n "$nanokontrol" ];
+	then
+	# launch syntwo
+		echo "OK"
+		/home/pi/syntwo.a $soundcard $nanokontrol
+	else
+		echo "NOK";
+	fi
+
+
