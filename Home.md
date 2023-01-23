@@ -1,31 +1,14 @@
-Welcome to the syntwo wiki!
+# Syntwo: a midi file player with control over channel volume and pan through Korg nanoKontrol 2
 
-## Install syntwo
-Do the following steps in order to install syntwo
+Syntwo is a version 2 of [synthi](https://github.com/denybear/synthi/wiki) midi player with the following functionalities:
 
-1. Install fluidsynth library
+* works on headless (screen-less) raspberry PI
+* using a Korg nano kontrol 2 midi control device
+* based on Fluidsynth engine
+* ability to use various SF2 soudfonts
+* control on general volume and BPM
+* control on each channel's volume and panning
+* ability to set marks in song
+* dynamic tap tempo to adjust midi file rhythm to a playing of a live band
 
-		sudo apt install fluidsynth
-
-
-After install, it may be that fluidsynth is not the right version (< 2.2.0). This is bad as syntwo requires fluidsynth > 2.2.0
-If this is the case, get the latest stable version of fluidsynth from [Github](https://github.com/FluidSynth/fluidsynth).
-Then, follow [instructions](https://github.com/FluidSynth/fluidsynth/wiki/BuildingWithCMake#common-tips-for-compiling-from-source) to compile from source. Basically it is:
-
-		cd fluidsynth-x.y.z/
-		mkdir build
-		cd build
-		cmake .. -Denable-alsa=1
-		make install
-
-While doing cmake .. you may get an error saying that glib-2.0 and gthread-2.0 are not intalled. In this case, you need to do an extra step before cmake .. :
-
-		sudo apt install libgtk2.0-dev
-		cmake ..
-
-If you get an error because you don't have sufficient priviledges to do make install then use sudo:
-
-		sudo make install
-
-
-Note that `cmake .. -Denable-alsa=1` allows to install alsa driver for Fluidsynth. However, you should make sure you have the alsa development libraries installed first (`libasound2-dev`), otherwise alsa driver may not be installed.
+however, this comes with a price : boocli is not supported anymore in this version. Use synthi if you want to use boocli and synthi at the same time.
