@@ -10,5 +10,6 @@ Syntwo is a version 2 of [synthi](https://github.com/denybear/synthi/wiki) midi 
 * control on each channel's volume and panning
 * ability to set marks in song
 * dynamic tap tempo to adjust midi file rhythm to a playing of a live band
+* ability to save your settings (channel volume and panning, marks, general volume and BPM) for each song
 
 however, this comes with a price : boocli is not supported anymore in this version. Use synthi if you want to use boocli and synthi at the same time.
