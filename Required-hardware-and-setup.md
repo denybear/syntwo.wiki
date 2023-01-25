@@ -47,8 +47,10 @@ Note that `cmake .. -Denable-alsa=1` allows to install alsa driver for Fluidsynt
 		mkdir soundfonts
 		mkdir save
 
-****songs**** directory will hold your midi songs. ****soundfonts**** directory will hold your soundfonts. ****save**** directory will hold your saves.    
-In order for syntwo to work, you need AT LEAST to have 1 midi file in songs directory, called 00*, and 1 sf2 file in soundfonts directory, called 00*.
+**songs** directory will hold your midi songs. **soundfonts** directory will hold your soundfonts. **save** directory will hold your saves.    
+In order for syntwo to work, you need AT LEAST to have 1 midi file in songs directory, called 00*, and 1 sf2 file in soundfonts directory, called 00*. 
+   
+save directory shall be empty.    
 
 3. Copy the files to your /home/pi folder (sorry, I was too lazy to create a syntwo directory)
 * syntwo.sh
