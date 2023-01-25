@@ -32,7 +32,7 @@ Note that caps in the filenumber don't matter; Only the first 2 letters are take
 ## user interface
 ![](https://github.com/denybear/syntwo/blob/main/pic/Picture5.png)
 
-### shift key
+### cycle key
 CYCLE key is used as a shift key.
 Pressing CYCLE once enables shift. Pressing CYCLE another time disables shift.    
 You don't need to hold CYCLE key to enable shift; just press once to enable, a second time to disable, a third time to enable again, etc.    
@@ -76,10 +76,40 @@ Slider controls volume (from 0 to max) for the corresponding channel
 Pressing this key will mute the corresponding channel
 ### solo key
 Pressing this key will solo the corresponding channel, ie. mute all the other channels
-### rec key
+### "R" rec key
 This key acts as a SHIFT key. Pressing once enables shift, pressing a 2nd time disables shift, a 3rd time enables shift, etc. You should not hold this key while pressing other keys.    
 When shift is disabled, controls address channels from 1 to 8.    
 When shift is enabled, controls address channels from 9 to 16.
 
+# BPM and general volume
+## user interface
+Default value for general volume of song (ie. fluidsynth gain; NOT the per channel volume) is 2. Min value is 0, max value is 10.    
+Default value for BPM (beats per minute) of song is song's actual BPM set in the midi file. Min value is 0, max value is 60000 (!).    
+![](https://github.com/denybear/syntwo/blob/main/pic/Picture4.png)
+### cycle key
+CYCLE key is used as a shift key.
+Pressing CYCLE once enables shift. Pressing CYCLE another time disables shift.    
+You don't need to hold CYCLE key to enable shift; just press once to enable, a second time to disable, a third time to enable again, etc.    
+### << key
+Pressing this key performs the following:
+* if shift is disabled, this reduces the overall BPM of -2 beats per minute
+* if shift is enabled, this reduces the general volume of -1    
+### >> key
+Pressing this key performs the following:
+* if shift is disabled, this increases the overall BPM of +2 beats per minute
+* if shift is enabled, this increases the general volume of +1    
 
-
+# Markers
+## user interface
+Markers are used to navigate through a song.    
+Setting a marker while the song is playing puts a mark at the exact time (ie. position in the song) the button is pressed. Pressing < and > allow to navigate through markers, ie. through the song.   
+For example, you may want to set a marker at the intro of the song, another at the verse, another at the chorus, another at the outro. Then, you can navigate from one section to another just by pressing < and > keys.    
+This is very useful for playing/rehearsing on specific parts of a song.      
+Up to 10 markers are available. Markers are saved as part of the settings (see above save key/record key).      
+![](https://github.com/denybear/syntwo/blob/main/pic/Picture2.png)
+### set key
+Pressing set key sets a marker in the song, at the currently playing position.    
+### < key
+Pressing this key while playing a song rewinds the song to the previous marker (previous position in song).    
+### > key
+Pressing this key while playing a song forwards the song to the next marker (next position in song).    
