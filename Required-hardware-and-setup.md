@@ -117,4 +117,17 @@ We also use this to check that Korg nanoKontrol 2 is actually plugged before lau
 		echo "NOK";
 	fi
 
+# Korg nanoKontrol 2 hardware setup
+You also need to setup nanoKontrol hardware the proper way for syntwo to work fine.    
+
+Basically, settings that are used are factory settings, then use KORG Kontrol Editor software to make the following changes:    
+
+These keys should be in TOGGLE MODE:    
+* each channels' (M)ute key
+* each channels' (S)olo key
+* each channels' (R)ec key
+* CYCLE key
+
+The other keys should be set in MOMENTARY MODE.    
+I have put the my own nanoKontrol 2 settings file (under Korg's Kontrol Editor software format) in the repository so you can use it.   
 
